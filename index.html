@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <title>Who's the Imposter?</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+
+<body>
+
+<h1>🎭 Who's the Imposter?</h1>
+
+<div id="setup" class="card-ui">
+  <h2>Spiel starten</h2>
+
+  <label>Spielende</label>
+  <input type="number" id="players" min="3" max="12" value="5" onchange="updateNames()">
+
+  <div id="names"></div>
+
+  <label>Imposter</label>
+  <input type="number" id="imposters" min="1" max="2" value="1">
+
+  <label>Kategorie</label>
+  <select id="category">
+    <option value="essen">Essen</option>
+    <option value="tiere">Tiere</option>
+    <option value="orte">Orte</option>
+    <option value="filme">Filme</option>
+    <option value="ferien">Ferien</option>
+    <option value="party">Party</option>
+    <option value="custom">Eigene Wörter</option>
+  </select>
+
+  <textarea id="customWords" placeholder="Eigene Wörter (Komma getrennt)"></textarea>
+
+  <label>Timer (Sekunden)</label>
+  <input type="number" id="timerInput" value="60">
+
+  <button onclick="startGame()">Start</button>
+</div>
+
+<div id="cards"></div>
+
+<div id="discussion" class="hidden card-ui">
+  <h2>🗣 Diskussion</h2>
+  <h3 id="timer"></h3>
+  <button onclick="reveal()">Auflösung</button>
+</div>
+
+<div id="result" class="hidden card-ui"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
